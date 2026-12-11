@@ -1,0 +1,43 @@
+# Example only. Copy to terraform.tfvars (gitignored) and replace every <placeholder>.
+
+proxmox_endpoint  = "https://<pve-host>:8006/"
+proxmox_api_token = "<user>@<realm>!<token-id>=<token-secret>"
+proxmox_password  = "<root-password>"
+
+# Proxmox nodes (keys = PVE node names)
+pve_nodes = {
+  "<node-a>" = { vm_datastore = "<storage-id>" }
+  "<node-b>" = { vm_datastore = "<storage-id>" }
+}
+
+# LVM-thin storages (PVE storage config is cluster-wide; `nodes` = hosts that have the pool)
+storage_pools = {
+  "<storage-id>" = { volume_group = "<vg>", thin_pool = "<thinpool>", nodes = ["<node-a>"] }
+}
+
+lan = {
+  gateway     = "<gateway-ip>"
+  prefix      = 24
+  dns_servers = ["<dns-ip>"]
+}
+
+talos_version      = "<x.y.z>"            # no leading "v"
+talos_schematic_id = "<factory-schematic-id>" # from factory.talos.dev
+
+# Every node is control plane + worker.
+clusters = {
+  "<cluster-name>" = {
+    vip                = "<vip-ip>"   # shared control-plane IP, outside DHCP
+    kubernetes_version = "<x.y.z>"    # no leading "v"; check Cilium + Talos support matrices
+    nodes = {
+      "<vm-name>" = {
+        node_name  = "<node-a>"
+        vm_id      = 100
+        cores      = 4
+        memory     = 8192 # MiB
+        disk_size  = 60   # GiB
+        ip         = "<lan-ip>"
+      }
+    }
+  }
+}
