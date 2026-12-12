@@ -1,5 +1,6 @@
 # Agent files
 docs/
+CLAUDE.md
 
 # Local .terraform directories
 .terraform/
